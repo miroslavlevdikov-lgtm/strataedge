@@ -1,11 +1,9 @@
 package gbcorp.c16.strataedge.com.presentation.home
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -20,8 +18,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import gbcorp.c16.strataedge.com.domain.model.TVArticle
@@ -48,25 +48,25 @@ fun TVHomeScreen(
             item {
                 TVHomeHeroCarousel()
             }
-            
+
             item {
-                SectionHeader(title = "Featured Services", onSeeAll = onNavigateToServicesList)
-                FeaturedServicesRow(
-                    services = uiState.popularServices,
-                    onServiceClick = onNavigateToService
-                )
+                WhyStrataEdgeSection()
             }
-            
+
             item {
-                WhyChooseUsSection()
+                SectionHeader(title = "Capabilities", onSeeAll = onNavigateToServicesList)
             }
-            
+
+            items(uiState.popularServices) { service ->
+                FeaturedServiceCard(service = service, onServiceClick = onNavigateToService)
+            }
+
             item {
-                SectionHeader(title = "Latest Insights", onSeeAll = null)
-                ArticlesList(
-                    articles = uiState.latestArticles,
-                    onArticleClick = onNavigateToArticle
-                )
+                SectionHeader(title = "Perspectives", onSeeAll = null)
+            }
+
+            items(uiState.latestArticles) { article ->
+                ArticleCard(article = article, onArticleClick = onNavigateToArticle)
             }
         }
     }
@@ -74,56 +74,81 @@ fun TVHomeScreen(
 
 @Composable
 fun TVHomeHeroCarousel() {
+    data class HeroSlide(val headline: String, val sub: String, val color: Color)
+
     val slides = listOf(
-        "IT Strategy & Consulting\nNavigating your digital future.",
-        "Cloud Transformation\nScale beyond limits.",
-        "Enterprise Cybersecurity\nProtect what matters most."
+        HeroSlide(
+            "Executive Strategy Advisory",
+            "Clarity through complexity — at every level of your organization.",
+            Color(0xFF3730A3)
+        ),
+        HeroSlide(
+            "Market Intelligence & Analytics",
+            "Data that drives decisions, not just dashboards.",
+            Color(0xFF0369A1)
+        ),
+        HeroSlide(
+            "Enterprise Architecture",
+            "Built for tomorrow's scale and today's delivery pressure.",
+            Color(0xFF1E1B4B)
+        )
     )
     val pagerState = rememberPagerState(pageCount = { slides.size })
-    
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(240.dp)
+            .height(260.dp)
     ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize()
         ) { page ->
+            val slide = slides[page]
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center
+                    .background(slide.color),
+                contentAlignment = Alignment.CenterStart
             ) {
-                Text(
-                    text = slides[page],
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(32.dp)
-                )
+                Column(modifier = Modifier.padding(horizontal = 28.dp, vertical = 32.dp)) {
+                    Text(
+                        text = "STRATAEDGE",
+                        color = Color.White.copy(alpha = 0.5f),
+                        style = MaterialTheme.typography.labelMedium,
+                        letterSpacing = 3.sp
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = slide.headline,
+                        color = Color.White,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = slide.sub,
+                        color = Color.White.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
         }
-        
-        // Pagination Dots
+
         Row(
-            Modifier
-                .wrapContentHeight()
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.Center
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 28.dp, bottom = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             repeat(pagerState.pageCount) { iteration ->
-                val color = if (pagerState.currentPage == iteration) MaterialTheme.colorScheme.secondary else Color.LightGray
+                val isActive = pagerState.currentPage == iteration
                 Box(
                     modifier = Modifier
-                        .padding(2.dp)
+                        .height(3.dp)
+                        .width(if (isActive) 24.dp else 8.dp)
                         .clip(RoundedCornerShape(2.dp))
-                        .background(color)
-                        .height(4.dp)
-                        .width(if (pagerState.currentPage == iteration) 16.dp else 8.dp)
+                        .background(Color.White.copy(alpha = if (isActive) 1f else 0.4f))
                 )
             }
         }
@@ -135,83 +160,111 @@ fun SectionHeader(title: String, onSeeAll: (() -> Unit)?) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        if (onSeeAll != null) {
+        Column {
             Text(
-                text = "See All",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier.clickable { onSeeAll() }
+                text = title.uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                letterSpacing = 2.sp
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Box(
+                modifier = Modifier
+                    .width(28.dp)
+                    .height(2.dp)
+                    .background(MaterialTheme.colorScheme.primary)
             )
         }
-    }
-}
-
-@Composable
-fun FeaturedServicesRow(services: List<STRGTVService>, onServiceClick: (String) -> Unit) {
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        items(services) { service ->
-            Card(
-                modifier = Modifier
-                    .width(160.dp)
-                    .clickable { onServiceClick(service.id) },
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column {
-                    AsyncImage(
-                        model = service.image,
-                        contentDescription = service.title,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(100.dp),
-                        contentScale = ContentScale.Crop
-                    )
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            text = service.title,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
+        if (onSeeAll != null) {
+            TextButton(onClick = { onSeeAll() }) {
+                Text(
+                    text = "View all",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.secondary
+                )
             }
         }
     }
 }
 
 @Composable
-fun WhyChooseUsSection() {
+fun FeaturedServiceCard(service: STRGTVService, onServiceClick: (String) -> Unit) {
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 6.dp)
+            .clickable { onServiceClick(service.id) },
+        shape = RoundedCornerShape(20.dp),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp),
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Column {
+            AsyncImage(
+                model = service.image,
+                contentDescription = service.title,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(160.dp)
+                    .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .background(MaterialTheme.colorScheme.primary)
+            )
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = service.category.uppercase(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    letterSpacing = 1.5.sp
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = service.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = service.shortDescription,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun WhyStrataEdgeSection() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.primaryContainer)
             .padding(24.dp)
     ) {
         Text(
-            text = "Why Titan Ventures?",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
+            text = "WHY STRATAEDGE",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+            letterSpacing = 2.sp
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         Text(
-            text = "We blend deep technical expertise with strategic business vision to deliver solutions that drive real growth and security.",
+            text = "We combine deep sector knowledge with analytical precision. Every engagement produces a clear output — not a deck of observations, but a decision that moves your organization forward.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
@@ -219,45 +272,51 @@ fun WhyChooseUsSection() {
 }
 
 @Composable
-fun ArticlesList(articles: List<TVArticle>, onArticleClick: (String) -> Unit) {
-    Column(
+fun ArticleCard(article: TVArticle, onArticleClick: (String) -> Unit) {
+    Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 20.dp, vertical = 6.dp)
+            .clickable { onArticleClick(article.id) },
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
-        articles.forEach { article ->
-            Card(
+        Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+            AsyncImage(
+                model = article.image,
+                contentDescription = article.title,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp)
-                    .clickable { onArticleClick(article.id) },
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    .width(96.dp)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Column(
+                modifier = Modifier
+                    .padding(14.dp)
+                    .weight(1f)
             ) {
-                Row {
-                    AsyncImage(
-                        model = article.image,
-                        contentDescription = article.title,
-                        modifier = Modifier
-                            .size(100.dp)
-                            .clip(RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp)),
-                        contentScale = ContentScale.Crop
-                    )
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            text = article.title,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = article.publishedAt,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.Gray
-                        )
-                    }
-                }
+                Text(
+                    text = article.topic.uppercase(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                    letterSpacing = 1.sp
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = article.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = article.publishedAt,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

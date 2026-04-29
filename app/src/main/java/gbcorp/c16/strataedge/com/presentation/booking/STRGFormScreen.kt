@@ -2,6 +2,7 @@ package gbcorp.c16.strataedge.com.presentation.booking
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -19,12 +20,12 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import gbcorp.c16.strataedge.com.presentation.components.TVPrimaryButton
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,24 +42,37 @@ fun STRGFormScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = "Book Consultation") },
+            CenterAlignedTopAppBar(
+                title = {
+                    Text(
+                        text = "SCHEDULE SESSION",
+                        letterSpacing = 1.5.sp,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             )
         },
         bottomBar = {
-            Box(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+            ) {
                 TVPrimaryButton(
-                    text = "Confirm Booking",
+                    text = "Confirm Session",
                     onClick = { viewModel.submitBooking(onSuccess = onNavigateToConfirmation) },
                     enabled = !uiState.isLoading
                 )
@@ -74,22 +88,25 @@ fun STRGFormScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(horizontal = 16.dp),
-                contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
+                    .padding(horizontal = 20.dp),
+                contentPadding = PaddingValues(top = 20.dp, bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
                     Text(
-                        text = "Booking for:",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary
+                        text = "Engagement",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.secondary,
+                        letterSpacing = 1.sp
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = uiState.serviceTitle,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 }
 
                 item {
@@ -100,7 +117,8 @@ fun STRGFormScreen(
                         modifier = Modifier.fillMaxWidth(),
                         isError = uiState.nameError != null,
                         supportingText = { uiState.nameError?.let { Text(it) } },
-                        singleLine = true
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp)
                     )
                 }
 
@@ -113,7 +131,8 @@ fun STRGFormScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                         isError = uiState.phoneError != null,
                         supportingText = { uiState.phoneError?.let { Text(it) } },
-                        singleLine = true
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp)
                     )
                 }
 
@@ -121,77 +140,103 @@ fun STRGFormScreen(
                     OutlinedTextField(
                         value = uiState.email,
                         onValueChange = { viewModel.onEvent(STRGFormEvent.EmailChanged(it)) },
-                        label = { Text("Email *") },
+                        label = { Text("Business Email *") },
                         modifier = Modifier.fillMaxWidth(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         isError = uiState.emailError != null,
                         supportingText = { uiState.emailError?.let { Text(it) } },
-                        singleLine = true
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp)
                     )
                 }
-                
+
                 item {
                     OutlinedTextField(
                         value = uiState.companyName,
                         onValueChange = { viewModel.onEvent(STRGFormEvent.CompanyNameChanged(it)) },
-                        label = { Text("Company Name (Optional)") },
+                        label = { Text("Organization Name (Optional)") },
                         modifier = Modifier.fillMaxWidth(),
-                        singleLine = true
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp)
                     )
                 }
 
                 item {
-                    Text("Consultation Format *", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Session Format *",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(
                             selected = uiState.format == "Online conference",
                             onClick = { viewModel.onEvent(STRGFormEvent.FormatChanged("Online conference")) },
-                            colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colorScheme.secondary)
+                            colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colorScheme.primary)
                         )
-                        Text("Online conference", modifier = Modifier.padding(start = 4.dp))
+                        Text("Virtual meeting", modifier = Modifier.padding(start = 4.dp))
                         Spacer(modifier = Modifier.width(16.dp))
                         RadioButton(
                             selected = uiState.format == "Office visit",
                             onClick = { viewModel.onEvent(STRGFormEvent.FormatChanged("Office visit")) },
-                            colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colorScheme.secondary)
+                            colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colorScheme.primary)
                         )
-                        Text("Office visit", modifier = Modifier.padding(start = 4.dp))
+                        Text("In-person", modifier = Modifier.padding(start = 4.dp))
                     }
                 }
 
                 item {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
                         OutlinedTextField(
                             value = uiState.date,
                             onValueChange = {},
                             label = { Text("Date *") },
-                            modifier = Modifier.weight(1f).onFocusEvent { if (it.isFocused) { showDatePicker = true; focusManager.clearFocus() } },
+                            modifier = Modifier
+                                .weight(1f)
+                                .onFocusEvent {
+                                    if (it.isFocused) {
+                                        showDatePicker = true
+                                        focusManager.clearFocus()
+                                    }
+                                },
                             isError = uiState.dateError != null,
                             supportingText = { uiState.dateError?.let { Text(it) } },
                             readOnly = true,
-                            singleLine = true
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
                         )
                         OutlinedTextField(
                             value = uiState.time,
                             onValueChange = {},
                             label = { Text("Time *") },
-                            modifier = Modifier.weight(1f).onFocusEvent { if (it.isFocused) { showTimePicker = true; focusManager.clearFocus() } },
+                            modifier = Modifier
+                                .weight(1f)
+                                .onFocusEvent {
+                                    if (it.isFocused) {
+                                        showTimePicker = true
+                                        focusManager.clearFocus()
+                                    }
+                                },
                             isError = uiState.timeError != null,
                             supportingText = { uiState.timeError?.let { Text(it) } },
                             readOnly = true,
-                            singleLine = true
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
                         )
                     }
                 }
-
 
                 if (uiState.format == "Office visit") {
                     item {
                         OutlinedTextField(
                             value = uiState.addressNote,
                             onValueChange = { viewModel.onEvent(STRGFormEvent.AddressNoteChanged(it)) },
-                            label = { Text("Meeting Note / Location (Optional)") },
-                            modifier = Modifier.fillMaxWidth()
+                            label = { Text("Location Note (Optional)") },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp)
                         )
                     }
                 }
@@ -200,28 +245,36 @@ fun STRGFormScreen(
                     OutlinedTextField(
                         value = uiState.comment,
                         onValueChange = { viewModel.onEvent(STRGFormEvent.CommentChanged(it)) },
-                        label = { Text("Comment / Project Request (Optional)") },
+                        label = { Text("Project Brief / Additional Context (Optional)") },
                         modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp)
                     )
                 }
             }
-            
+
             if (showDatePicker) {
                 val datePickerState = rememberDatePickerState()
                 DatePickerDialog(
                     onDismissRequest = { showDatePicker = false },
                     confirmButton = {
-                        TextButton(onClick = {
-                            datePickerState.selectedDateMillis?.let { millis ->
-                                val formattedDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date(millis))
-                                viewModel.onEvent(STRGFormEvent.DateChanged(formattedDate))
-                            }
-                            showDatePicker = false
-                        }) { Text("Confirm") }
+                        FilledTonalButton(
+                            onClick = {
+                                datePickerState.selectedDateMillis?.let { millis ->
+                                    val formatted = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date(millis))
+                                    viewModel.onEvent(STRGFormEvent.DateChanged(formatted))
+                                }
+                                showDatePicker = false
+                            },
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) { Text("Confirm") }
                     },
                     dismissButton = {
                         TextButton(onClick = { showDatePicker = false }) { Text("Cancel") }
-                    }
+                    },
+                    shape = RoundedCornerShape(24.dp)
                 ) {
                     DatePicker(state = datePickerState)
                 }
@@ -232,22 +285,28 @@ fun STRGFormScreen(
                 AlertDialog(
                     onDismissRequest = { showTimePicker = false },
                     confirmButton = {
-                        TextButton(onClick = {
-                            val cal = java.util.Calendar.getInstance().apply {
-                                set(java.util.Calendar.HOUR_OF_DAY, timePickerState.hour)
-                                set(java.util.Calendar.MINUTE, timePickerState.minute)
-                            }
-                            val formattedTime = SimpleDateFormat("HH:mm", Locale.getDefault()).format(cal.time)
-                            viewModel.onEvent(STRGFormEvent.TimeChanged(formattedTime))
-                            showTimePicker = false
-                        }) { Text("Confirm") }
+                        FilledTonalButton(
+                            onClick = {
+                                val cal = java.util.Calendar.getInstance().apply {
+                                    set(java.util.Calendar.HOUR_OF_DAY, timePickerState.hour)
+                                    set(java.util.Calendar.MINUTE, timePickerState.minute)
+                                }
+                                val formatted = SimpleDateFormat("HH:mm", Locale.getDefault()).format(cal.time)
+                                viewModel.onEvent(STRGFormEvent.TimeChanged(formatted))
+                                showTimePicker = false
+                            },
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) { Text("Confirm") }
                     },
                     dismissButton = {
                         TextButton(onClick = { showTimePicker = false }) { Text("Cancel") }
                     },
-                    text = {
-                        TimePicker(state = timePickerState)
-                    }
+                    text = { TimePicker(state = timePickerState) },
+                    shape = RoundedCornerShape(24.dp),
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                 )
             }
         }

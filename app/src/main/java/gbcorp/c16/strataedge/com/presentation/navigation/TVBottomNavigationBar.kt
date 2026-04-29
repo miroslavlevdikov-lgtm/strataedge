@@ -1,11 +1,11 @@
 package gbcorp.c16.strataedge.com.presentation.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.AccountBox
+import androidx.compose.material.icons.outlined.DateRange
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -17,11 +17,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 
 sealed class BottomNavItem(val route: String, val title: String, val icon: ImageVector) {
-    object Home : BottomNavItem(TVRoute.Home.route, "Home", Icons.Default.Home)
-    object Services : BottomNavItem(TVRoute.ServicesList.route, "Services", Icons.AutoMirrored.Filled.List)
-    object Portfolio : BottomNavItem(TVRoute.PortfolioList.route, "Portfolio", Icons.Default.Star)
-    object Bookings : BottomNavItem(TVRoute.Bookings.route, "Bookings", Icons.Default.DateRange)
-    object Settings : BottomNavItem(TVRoute.Settings.route, "Settings", Icons.Default.Settings)
+    object Home : BottomNavItem(TVRoute.Home.route, "Home", Icons.Outlined.Home)
+    object Services : BottomNavItem(TVRoute.ServicesList.route, "Explore", Icons.Outlined.Search)
+    object Portfolio : BottomNavItem(TVRoute.PortfolioList.route, "Portfolio", Icons.Outlined.AccountBox)
+    object Bookings : BottomNavItem(TVRoute.Bookings.route, "Sessions", Icons.Outlined.DateRange)
+    object Settings : BottomNavItem(TVRoute.Settings.route, "Settings", Icons.Outlined.Settings)
 }
 
 val bottomNavItems = listOf(

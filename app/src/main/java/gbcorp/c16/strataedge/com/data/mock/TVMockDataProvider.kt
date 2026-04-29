@@ -9,246 +9,140 @@ object TVMockDataProvider {
     val services = listOf(
         STRGTVService(
             id = "srv_1",
-            title = "Enterprise Cybersecurity Audit",
-            category = "Cybersecurity",
-            shortDescription = "Comprehensive analysis of your IT infrastructure vulnerabilities and compliance checks.",
-            fullDescription = "Our Enterprise Cybersecurity Audit provides a deep dive into your current security posture. We identify vulnerabilities across network, application, and cloud environments, ensuring your organization is protected against modern threats and compliant with industry standards like ISO 27001.",
-            image = "https://unichrone.com/blog/wp-content/uploads/Cyber-Security-Audit.jpg",
+            title = "Strategic Vision Workshop",
+            category = "Strategy",
+            shortDescription = "A structured executive engagement to define and align your three-year technology direction.",
+            fullDescription = "StrataEdge facilitates immersive leadership workshops that produce a clear, actionable technology vision. We challenge assumptions, surface hidden constraints, and synthesize executive input into a unified strategic narrative that drives resource allocation and investment decisions.",
+            image = "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
             isPopular = true,
-            benefits = listOf("Identify hidden vulnerabilities", "Ensure compliance readiness", "Protect sensitive data", "Actionable remediation plan"),
-            stages = listOf("Initial Scoping", "Vulnerability Scanning", "Penetration Testing", "Reporting & Strategy formulation"),
-            outcomes = listOf("Detailed security report", "Risk mitigation strategy", "Executive summary for stakeholders")
+            benefits = listOf("Unified executive alignment", "Actionable three-year roadmap", "Prioritized initiative backlog", "Reduced strategy drift"),
+            stages = listOf("Pre-workshop discovery interviews", "Half-day facilitated leadership session", "Strategic narrative synthesis", "Board-ready presentation delivery"),
+            outcomes = listOf("Executive strategy document", "Prioritized investment framework", "90-day quick-win plan")
         ),
         STRGTVService(
             id = "srv_2",
-            title = "Cloud Migration Strategy",
-            category = "Cloud Solutions",
-            shortDescription = "Seamless transition of legacy systems to scalable cloud environments.",
-            fullDescription = "Embrace the power of the cloud with our tailored migration strategy. We assess your legacy architecture and design a seamless roadmap to AWS, Azure, or Google Cloud, minimizing downtime and optimizing costs.",
-            image = "https://qentelli.com/sites/default/files/2024-01/cloud-migration-strategy-banner.png",
+            title = "Regulatory Compliance Blueprint",
+            category = "Compliance",
+            shortDescription = "Map, remediate, and sustain compliance across GDPR, ISO 27001, and sector-specific frameworks.",
+            fullDescription = "Regulatory exposure is a board-level risk. Our Compliance Blueprint engagement identifies every gap in your data governance, privacy controls, and certification posture — then produces a time-bound remediation plan with measurable milestones and clear ownership.",
+            image = "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800",
             isPopular = true,
-            benefits = listOf("Cost optimization", "Enhanced scalability", "Improved disaster recovery", "High availability"),
-            stages = listOf("Infrastructure Assessment", "Target Architecture Design", "Pilot Migration", "Full Deployment & Optimization"),
-            outcomes = listOf("Cloud-native infrastructure", "Optimized cloud spend", "Zero-downtime transition")
+            benefits = listOf("Complete regulatory gap map", "Reduced audit exposure", "Documented control library", "Certification readiness"),
+            stages = listOf("Regulatory landscape mapping", "Controls assessment", "Gap analysis and scoring", "Remediation planning"),
+            outcomes = listOf("Compliance gap register", "Remediation roadmap with owners", "Ongoing governance framework")
         ),
         STRGTVService(
             id = "srv_3",
-            title = "IT Strategy & Consulting",
-            category = "IT Strategy",
-            shortDescription = "Align your technology roadmap with your core business objectives.",
-            fullDescription = "Strategic alignment of IT and business is crucial for modern enterprise success. We provide C-level advisory services to chart a technology roadmap that drives revenue, efficiency, and innovation.",
-            image = "https://infystrat.com/assets/images/services/consultation.jpg",
+            title = "Intelligence-Led Market Analysis",
+            category = "Analytics",
+            shortDescription = "Deliver board-ready market intelligence using proprietary data models and competitive benchmarking.",
+            fullDescription = "Decision-making without intelligence is guesswork. StrataEdge deploys quantitative market models alongside qualitative competitive research to produce insights that sharpen positioning, reveal white-space opportunities, and validate growth hypotheses at speed.",
+            image = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
             isPopular = false,
-            benefits = listOf("Clear technology roadmap", "Budget optimization", "Alignment with business goals"),
-            stages = listOf("Business Goals Review", "Current State Analysis", "Gap Analysis", "Roadmap Development"),
-            outcomes = listOf("3-5 Year IT Roadmap", "Resource allocation plan", "Technology stack recommendation")
+            benefits = listOf("Validated growth hypotheses", "Competitive positioning clarity", "Segmented opportunity maps", "Scenario-tested forecasts"),
+            stages = listOf("Scope definition and data sourcing", "Quantitative modelling", "Competitive landscape mapping", "Insight synthesis and presentation"),
+            outcomes = listOf("Market opportunity report", "Competitor heat-map", "Strategic recommendation deck")
         ),
         STRGTVService(
             id = "srv_4",
-            title = "Digital Transformation Initiative",
-            category = "Digital Transformation",
-            shortDescription = "End-to-end digitalization of your business processes and customer touchpoints.",
-            fullDescription = "Modernize your organization from the ground up. We help you digitize manual processes, implement modern CRM/ERP solutions, and establish a digital-first culture to remain competitive.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4uIxJTeFOwLxwrLoxx8g-61UsxTGrDp43Ag&s",
+            title = "Enterprise Architecture Audit",
+            category = "Architecture",
+            shortDescription = "Expose fragility, redundancy, and modernization paths across your entire technology estate.",
+            fullDescription = "Legacy complexity slows every initiative and inflates risk. Our architecture audit applies structured analysis to your full technology stack — cloud, on-premise, SaaS, and integration layers — to produce a frank assessment of what to keep, modernize, or retire.",
+            image = "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800",
             isPopular = true,
-            benefits = listOf("Increased operational efficiency", "Better customer experience", "Data-driven decision making"),
-            stages = listOf("Digital Readiness Assessment", "Core Systems Modernization", "Process Automation", "Change Management"),
-            outcomes = listOf("Automated workflows", "Unified data platforms", "Agile operating model")
+            benefits = listOf("Full estate visibility", "Identified technical debt hotspots", "Rationalized application portfolio", "Risk-ranked remediation list"),
+            stages = listOf("Architecture discovery workshops", "Dependency and integration mapping", "Risk and debt scoring", "Modernization pathway design"),
+            outcomes = listOf("Architecture heat-map", "Rationalization report", "Target-state blueprint")
         ),
         STRGTVService(
             id = "srv_5",
-            title = "IT Infrastructure Audit",
-            category = "Infrastructure Audit",
-            shortDescription = "Evaluate the health, performance, and scalability of your hardware and networks.",
-            fullDescription = "A solid foundation is key. Our infrastructure audit evaluates your servers, networks, and storage to identify bottlenecks, end-of-life hardware, and performance issues.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJiIYFiteymJGorjzTYHote6g4HYfDflkT7A&s",
+            title = "Digital Capability Acceleration",
+            category = "Transformation",
+            shortDescription = "Embed agile delivery practices and digital tooling to sustain continuous innovation at scale.",
+            fullDescription = "Technology initiatives fail when the organization lacks the capability to absorb change. StrataEdge embeds delivery coaches, establishes product-led operating models, and up-skills teams so that your organization can sustain velocity long after the engagement ends.",
+            image = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800",
             isPopular = false,
-            benefits = listOf("Identify performance bottlenecks", "Optimize hardware lifespan", "Reduce maintenance costs"),
-            stages = listOf("Hardware Inventory", "Network Performance Testing", "Capacity Planning", "Recommendations"),
-            outcomes = listOf("Comprehensive infrastructure map", "Upgrade recommendations", "Capacity plan")
-        ),
-        STRGTVService(
-            id = "srv_6",
-            title = "Business Process Optimization",
-            category = "Process Optimization",
-            shortDescription = "Streamline workflows using modern IT solutions and automation.",
-            fullDescription = "Eliminate waste and accelerate delivery. We analyze your workflows and implement standard operating procedures combined with IT automation tools to drive efficiency.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg6kgoUbL07dw_0zt2N0N7oZAvBianu9WX5g&s",
-            isPopular = false,
-            benefits = listOf("Reduced operational costs", "Faster time-to-market", "Minimized human error"),
-            stages = listOf("Process Mapping", "Bottleneck Identification", "Tool Selection", "Implementation"),
-            outcomes = listOf("Optimized workflows", "Standard Operating Procedures (SOPs)", "Automation scripts")
-        ),
-        STRGTVService(
-            id = "srv_7",
-            title = "Cloud Native Development",
-            category = "Cloud Solutions",
-            shortDescription = "Build scalable, resilient applications designed specifically for the cloud.",
-            fullDescription = "Leverage microservices, containers, and serverless architectures to build applications that scale infinitely and deploy rapidly.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUHZwlRRS7kIp2GDXxIl-vpVgmpgbw89NFBg&s",
-            isPopular = true,
-            benefits = listOf("Rapid deployment", "Infinite scalability", "Resilient architecture"),
-            stages = listOf("Architecture Design", "Development", "CI/CD Pipeline Setup", "Deployment"),
-            outcomes = listOf("Production-ready cloud app", "Automated deployment pipelines")
-        ),
-        STRGTVService(
-            id = "srv_8",
-            title = "Zero Trust Security Implementation",
-            category = "Cybersecurity",
-            shortDescription = "Adopt a 'never trust, always verify' security model across your enterprise.",
-            fullDescription = "Protect your assets by assuming breaches are inevitable. We design and implement Zero Trust architectures encompassing identity, devices, networks, and data.",
-            image = "https://arcticit.com/wp-content/uploads/2024/04/Zero-Trust-Security-diagram.jpg",
-            isPopular = false,
-            benefits = listOf("Reduced attack surface", "Better access control", "Compliance enablement"),
-            stages = listOf("Asset Inventory", "Identity Management Integration", "Micro-segmentation", "Continuous Monitoring Setup"),
-            outcomes = listOf("Zero Trust Architecture implementation", "Identity Access Management (IAM) setup")
-        ),
-        STRGTVService(
-            id = "srv_9",
-            title = "Data Engineering & Analytics",
-            category = "Digital Transformation",
-            shortDescription = "Transform raw data into actionable business intelligence.",
-            fullDescription = "Unlock the value of your data. We build robust data pipelines, data warehouses, and interactive dashboards to empower data-driven decisions.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrlCD7bQVRRiCChOT9gZILdMqdcvIHh5iITQ&s",
-            isPopular = true,
-            benefits = listOf("Real-time insights", "Single source of truth", "Predictive capabilities"),
-            stages = listOf("Data Source Identification", "ETL Pipeline Creation", "Data Warehouse Setup", "Dashboard Development"),
-            outcomes = listOf("Automated data pipelines", "BI Dashboards", "Data governance framework")
-        ),
-        STRGTVService(
-            id = "srv_10",
-            title = "Disaster Recovery Planning",
-            category = "Infrastructure Audit",
-            shortDescription = "Ensure business continuity with robust disaster recovery strategies.",
-            fullDescription = "Prepare for the worst. We design and test disaster recovery and business continuity plans to ensure your critical systems can be restored rapidly after a disruption.",
-            image = "https://staticfiles.acronis.com/images/blog-cover/cd5e2dfc776c50df38b1088872c68188.png",
-            isPopular = false,
-            benefits = listOf("Minimized downtime", "Data preservation", "Regulatory compliance"),
-            stages = listOf("Risk Assessment", "RTO/RPO Definition", "DR Strategy Design", "Testing & Training"),
-            outcomes = listOf("Documented DR plan", "Tested recovery scripts")
-        ),
-        STRGTVService(
-            id = "srv_11",
-            title = "M&A IT Due Diligence",
-            category = "IT Strategy",
-            shortDescription = "Evaluate the technology landscape of potential acquisition targets.",
-            fullDescription = "Make informed investment decisions. Our experts assess the IT systems, software architecture, and security posture of target companies to identify risks and integration costs.",
-            image = "https://images.bannerbear.com/direct/4mGpW3zwpg0ZK0AxQw/requests/000/087/279/912/BjdZ0l7VAYAbJ22vz3Kn1DLqe/99abc64a13519fa7be1d362452e8a3ce6a8c5d3d.jpg",
-            isPopular = false,
-            benefits = listOf("Risk mitigation", "Accurate valuation", "Clear integration roadmap"),
-            stages = listOf("Initial Scoping", "Deep Dive Assessment", "Cost Estimation", "Final Reporting"),
-            outcomes = listOf("Comprehensive due diligence report", "Integration cost estimation")
-        ),
-        STRGTVService(
-            id = "srv_12",
-            title = "Managed IT Services",
-            category = "Process Optimization",
-            shortDescription = "Outsource your IT operations to our team of experts.",
-            fullDescription = "Focus on your core business while we handle your IT. We provide 24/7 monitoring, helpdesk support, and proactive maintenance for your entire infrastructure.",
-            image = "https://www.softwebsolutions.com/wp-content/uploads/2020/06/managed-service.jpg",
-            isPopular = true,
-            benefits = listOf("Predictable IT costs", "Expert support", "Proactive maintenance"),
-            stages = listOf("Onboarding", "Knowledge Transfer", "Service Transition", "Ongoing Support"),
-            outcomes = listOf("Service Level Agreement (SLA)", "Monthly performance reports")
+            benefits = listOf("Accelerated time-to-market", "Empowered product teams", "Embedded delivery discipline", "Measurable capability uplift"),
+            stages = listOf("Capability maturity assessment", "Operating model design", "Tooling and practice rollout", "Coaching and enablement program"),
+            outcomes = listOf("Target operating model", "Capability development plan", "Metrics and governance framework")
         )
     )
 
     val cases = listOf(
         TVCase(
             id = "case_1",
-            title = "Global Bank Cloud Migration",
-            category = "Cloud Solutions",
+            title = "FinTech Core Modernization",
+            category = "Architecture",
             clientType = "Financial Services",
-            summary = "Migrated legacy on-premise core banking systems to AWS with zero downtime.",
-            challenge = "The client struggled with escalating hardware maintenance costs and inability to scale their legacy monolithic applications during peak transaction times.",
-            solution = "Titan Ventures architected a hybrid-cloud strategy, refactoring key services into microservices and utilizing AWS EKS for orchestration.",
-            result = "Achieved 40% reduction in infrastructure costs, 99.999% uptime, and the ability to deploy new features 3x faster.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt67Xb9ZkHkdzqDl_cLojTU38QRn8c0KtCug&s"
+            summary = "Redesigned a monolithic payment core into event-driven microservices, cutting release cycles from quarterly to weekly.",
+            challenge = "A mid-market payment processor was losing clients to faster competitors. Their tightly coupled monolith made every release a multi-week coordination effort with significant regression risk.",
+            solution = "StrataEdge mapped the domain model, identified bounded contexts, and designed a phased strangler-fig migration to event-driven microservices on AWS. We embedded delivery coaches to upskill the internal team throughout.",
+            result = "Release frequency increased from quarterly to weekly. Incident rate dropped by 62%. The client won two enterprise contracts previously lost on agility grounds.",
+            image = "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800"
         ),
         TVCase(
             id = "case_2",
-            title = "Healthcare Provider Security Overhaul",
-            category = "Cybersecurity",
-            clientType = "Healthcare",
-            summary = "Implemented Zero Trust architecture to secure patient data and achieve HIPAA compliance.",
-            challenge = "Following a minor breach, the provider needed an immediate upgrade to their security posture across 50+ clinics to protect sensitive patient records.",
-            solution = "We deployed a Zero Trust model, mandated MFA across all endpoints, segmented internal networks, and established a 24/7 Security Operations Center (SOC).",
-            result = "Zero breaches in the following 3 years, successful HIPAA recertification without findings, and simplified secure remote access for doctors.",
-            image = "https://datamateindia.com/wp-content/uploads/2025/02/healthcare-industry-software-1024x683.jpeg"
+            title = "Pharma Compliance Program",
+            category = "Compliance",
+            clientType = "Pharmaceuticals",
+            summary = "Built a sustainable GDPR and GxP compliance program that passed an unannounced regulatory inspection with zero findings.",
+            challenge = "Following a merger, the combined entity had inconsistent data governance practices across three jurisdictions, exposing it to significant GDPR and GxP regulatory risk.",
+            solution = "We conducted a cross-site compliance audit, unified the control library, established a data protection office function, and delivered targeted training across 1,200 staff.",
+            result = "Passed an unannounced regulatory inspection with zero findings. Reduced data-related breach notifications by 78% in the following year.",
+            image = "https://images.unsplash.com/photo-1585435557343-3b348031e799?w=800"
         ),
         TVCase(
             id = "case_3",
-            title = "Retail Chain Digital Transformation",
-            category = "Digital Transformation",
+            title = "Retailer Market Expansion",
+            category = "Analytics",
             clientType = "Retail",
-            summary = "Unified physical and digital data streams to enable omnichannel customer experiences.",
-            challenge = "Siloed data between physical POS systems and the e-commerce platform prevented personalized marketing and led to inventory mismatches.",
-            solution = "Implemented a centralized Data Lake on Google Cloud Platform, integrating POS, e-commerce, and CRM data via real-time streaming pipelines.",
-            result = "Increased cross-channel sales by 22%, reduced stockouts by 15%, and launched a highly successful personalized loyalty program.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3I62nXB4sEHMUQ4iNM-Qzqoy5HYt9RA4v5w&s"
+            summary = "Used intelligence-led analysis to identify three underserved regional markets, generating £12M in incremental revenue within 18 months.",
+            challenge = "A specialty retailer wanted to expand beyond its home market but lacked the data infrastructure to evaluate opportunities with confidence.",
+            solution = "StrataEdge built a geospatial opportunity model combining footfall data, competitor density, and demographic segmentation to rank 40 candidate locations.",
+            result = "Three high-confidence sites were prioritized. All three exceeded projected first-year revenue by an average of 19%. The analytics platform was retained as a permanent planning tool.",
+            image = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
         ),
         TVCase(
             id = "case_4",
-            title = "Manufacturing Supply Chain Optimization",
-            category = "Process Optimization",
-            clientType = "Manufacturing",
-            summary = "Automated manual supply chain tracking using IoT and integrated ERP solutions.",
-            challenge = "Manual tracking of raw materials led to production delays and high waste due to inaccurate inventory forecasting.",
-            solution = "Deployed IoT tracking sensors across the supply chain, feeding real-time data into a newly modernized ERP system with automated re-ordering rules.",
-            result = "Reduced material waste by 30%, improved on-time delivery from 82% to 96%, and saved 500+ manual labor hours monthly.",
-            image = "https://media.licdn.com/dms/image/v2/D5612AQH1Ws-XqoAyDg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1696480869345?e=2147483647&v=beta&t=DRh1Dfn2_vP11aYARgqx_5NQXmqEx2y8uAyJCmNP6RE"
-        ),
-        TVCase(
-            id = "case_5",
-            title = "Tech Startup IT Strategy",
-            category = "IT Strategy",
-            clientType = "Technology",
-            summary = "Defined a scalable technology roadmap for a rapidly growing Series B startup.",
-            challenge = "Rapid growth resulted in immense technical debt, slowing down feature development and causing system instability.",
-            solution = "Conducted a deep architectural review, established robust CI/CD pipelines, and provided a 2-year technology roadmap aligned with their scaling targets.",
-            result = "Accelerated release cycles from bi-weekly to daily, stabilized the platform (handling 5x traffic), and successfully positioned them for Series C funding.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBGVUvhYyZSAOy3CrCuIXWiDj3Kx4m1dTdEg&s"
-        ),
-        TVCase(
-            id = "case_6",
-            title = "Logistics Firm Infrastructure Audit",
-            category = "Infrastructure Audit",
+            title = "Logistics Digital Overhaul",
+            category = "Transformation",
             clientType = "Logistics",
-            summary = "Comprehensive audit and modernization of a global logistics network.",
-            challenge = "Frequent network outages across their 20 international distribution centers hampered real-time package tracking.",
-            solution = "Performed a global network audit, identified single points of failure, and designed a highly resilient SD-WAN architecture.",
-            result = "Eliminated network-related downtime, reduced telecom costs by 18%, and improved tracking dashboard latency by 60%.",
-            image = "https://filtranslogistica.com/wp-content/uploads/2021/11/5.png"
+            summary = "Transformed manual dispatch and tracking operations into a real-time digital platform serving 200+ routes daily.",
+            challenge = "A regional logistics firm managed dispatch and route optimization through spreadsheets and phone calls. Missed deliveries and driver inefficiency were costing an estimated £800K per year.",
+            solution = "We designed and oversaw the build of a real-time dispatch platform integrating IoT vehicle tracking, automated route optimization, and a customer notification layer.",
+            result = "On-time delivery improved from 74% to 96%. Customer escalations fell by 81%. Annual savings exceeded £900K in the first operational year.",
+            image = "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800"
         )
     )
 
     val articles = listOf(
         TVArticle(
             id = "art_1",
-            title = "Top IT Trends Shaping Business in 2026",
-            topic = "Technology Trends",
-            summary = "From AI-driven automation to quantum-safe cryptography, discover the technologies redefining enterprise operations this year.",
-            content = "As we move deeper into 2026, the convergence of AI, edge computing, and advanced connectivity is fundamentally altering the business landscape...\n\n1. AI-Driven Autonomous Operations: AI has moved beyond analytics to autonomous decision-making...\n\n2. Quantum-Safe Cryptography: With quantum computing advancing rapidly, enterprises are actively upgrading their encryption...\n\n3. Edge Computing Expansion: Processing data closer to the source is becoming critical for IoT and real-time applications...\n\nStaying ahead of these trends is no longer optional; it's a survival imperative.",
-            image = "https://soti.net/media/ehxmfnom/top-tech-trends-to-watch-in-2026-blog-banner.webp",
-            publishedAt = "2026-03-10"
+            title = "Why Boards Must Own the Technology Agenda",
+            topic = "Strategy",
+            summary = "Technology is no longer a department function. Boards that delegate it entirely to the CTO are abdicating a fiduciary responsibility.",
+            content = "The era of the board nodding through IT budget requests is over. Every major risk on a modern board's agenda — operational resilience, competitive relevance, regulatory exposure, talent retention — is now fundamentally a technology question.\n\nThe boards that are winning are those where the chair can ask a pointed question about cloud concentration risk, where the audit committee understands what a data breach actually costs, and where non-executive directors include at least one person who has shipped a product.\n\nThis does not mean the board should manage technology. It means the board must be equipped to govern it.\n\nStrataEdge recommends three practical steps: First, commission a plain-English technology briefing for every board member — not a vendor pitch, a risk and opportunity map. Second, add a digital literacy module to board induction. Third, ensure the CTO presents directly to the board at least twice a year, not just through the CFO's filter.\n\nThe companies that get this right are not more tech-savvy. They are simply more honest about where value and risk actually live.",
+            image = "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800",
+            publishedAt = "2026-04-14"
         ),
         TVArticle(
             id = "art_2",
-            title = "How to Prepare Your Company for Cloud Transformation",
-            topic = "Cloud Solutions",
-            summary = "A practical, step-by-step guide to assessing your readiness and planning a successful cloud migration.",
-            content = "Migrating to the cloud is a complex journey that requires meticulous planning. Without it, companies risk budget overruns and operational disruption...\n\nStep 1: Conduct a Cloud Readiness Assessment. Understand what you currently have and what can be moved.\n\nStep 2: Define the Architecture. Will you use hybrid, multi-cloud, or public cloud?\n\nStep 3: Focus on Security and Compliance. The cloud is secure, but you must configure it correctly.\n\nStep 4: Execute in Phases. Start with non-critical workloads to build confidence.\n\nBy following these steps, you minimize risk and maximize the ROI of your cloud investment.",
-            image = "https://src.n-ix.com/uploads/2024/10/17/80aa7030-3dc6-4243-a126-56170548ae15.webp",
-            publishedAt = "2026-02-28"
+            title = "Compliance as a Competitive Weapon",
+            topic = "Compliance",
+            summary = "The organizations winning enterprise contracts today are those who turned regulatory burden into a trust signal that competitors cannot quickly replicate.",
+            content = "Most organizations treat compliance as a cost of doing business — a minimum bar to clear before moving on to more interesting work. That framing is a strategic error.\n\nIn regulated industries, demonstrable compliance is increasingly a purchase criterion, not a hygiene factor. Enterprise procurement teams now include legal and privacy reviewers who score vendor compliance posture. A SOC 2 Type II report, a clean GDPR audit trail, or a functioning Data Protection Office is not just a legal safeguard — it is a sales enabler.\n\nWe have seen clients use this insight deliberately. One professional services firm we worked with invested in ISO 27001 certification eighteen months before it was required by any client contract. Within a year, they had won three enterprise deals where they were not the lowest-cost bidder — the compliance posture was the differentiator.\n\nThe logic extends further. Organizations with mature compliance programs experience fewer regulatory penalties, faster audit cycles, and lower insurance premiums. The upfront investment pays for itself multiple times over.\n\nThe question for every executive team is not whether to invest in compliance. It is whether to invest early enough to weaponize it.",
+            image = "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800",
+            publishedAt = "2026-03-28"
         ),
         TVArticle(
             id = "art_3",
-            title = "The True Cost of Technical Debt (And How to Pay It Down)",
-            topic = "IT Strategy",
-            summary = "Understand how taking shortcuts today can stifle your innovation tomorrow, and learn strategies for managing technical debt.",
-            content = "Technical debt is the implied cost of additional rework caused by choosing an easy, limited solution now instead of a better approach that would take longer...\n\nWhy it matters: High technical debt slows down development velocity, decreases morale, and increases the risk of system failures.\n\nStrategies to manage it:\n- Acknowledge and Track It: Keep technical debt visible in your issue tracker.\n- Dedicate Time: Allocate 15-20% of every sprint exclusively for paying down debt.\n- Set Coding Standards: Prevent new debt by enforcing strict code reviews and automated testing.\n\nTreat technical debt like financial debt: leverage it carefully when needed, but always have a plan to pay it off.",
-            image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWC95EEiV2h-8ILKrvF2bV8Hz5t_NUqr-vcw&s",
-            publishedAt = "2026-01-15"
+            title = "Building a Data-Driven Operating Model",
+            topic = "Analytics",
+            summary = "Data strategy fails when it stops at the dashboard. The organizations extracting real value have rebuilt how decisions are actually made.",
+            content = "Every organization claims to be data-driven. Almost none of them are.\n\nThe tell is simple: if a decision that could be informed by data is still being made on gut instinct or HIPPO (Highest Paid Person's Opinion) dynamics, then the dashboards are decoration.\n\nReal data-driven organizations do not just have better tools. They have redesigned their operating model around the assumption that data is a first-class input to every significant decision. That means different things at different levels.\n\nAt the board level, it means performance metrics that matter — not vanity numbers, but leading indicators tied to strategic outcomes. At the management level, it means decision rights that explicitly reference data thresholds. At the team level, it means analysts embedded in delivery teams rather than siloed in a central function.\n\nStrataEdge's approach is to start with decisions, not data. We identify the ten most consequential decisions made in an organization each quarter, map the data that should inform them, and work backwards to the infrastructure needed to make that data available in time to be useful.\n\nThe result is a data capability that drives actual decisions — not one that produces reports nobody reads.",
+            image = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+            publishedAt = "2026-02-12"
         )
     )
 }
